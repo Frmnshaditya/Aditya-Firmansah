@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Syne", "Archivo Black", sans-serif;
+  --font-heading: "Archivo Black", "Unbounded", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --electric-blue: #0047ff;
+  --electric-blue-hover: #0037cc;
+  --brutal-black: #000000;
+  --brutal-white: #ffffff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f5;
+  --text-primary: #000000;
+  --border-color: #000000;
+}
+
+.dark {
+  --electric-blue: #0047ff;
+  --electric-blue-hover: #1a5cff;
+  --brutal-black: #ffffff;
+  --brutal-white: #09090b;
+  --bg-primary: #09090b;
+  --bg-secondary: #121215;
+  --text-primary: #ffffff;
+  --border-color: #27272a;
+}
+
+/* Neo-Brutalist Shadow Utilities */
+.brutal-border {
+  border: 3px solid #000000;
+}
+
+.dark .brutal-border {
+  border: 3px solid #ffffff;
+}
+
+.brutal-border-2 {
+  border: 2px solid #000000;
+}
+
+.dark .brutal-border-2 {
+  border: 2px solid #ffffff;
+}
+
+.brutal-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.dark .brutal-shadow-sm {
+  box-shadow: 3px 3px 0px #ffffff;
+}
+
+.brutal-shadow {
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.dark .brutal-shadow {
+  box-shadow: 5px 5px 0px #ffffff;
+}
+
+.brutal-shadow-lg {
+  box-shadow: 8px 8px 0px #000000;
+}
+
+.dark .brutal-shadow-lg {
+  box-shadow: 8px 8px 0px #ffffff;
+}
+
+.brutal-shadow-blue {
+  box-shadow: 6px 6px 0px #0047ff;
+}
+
+.brutal-btn {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brutal-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.dark .brutal-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #ffffff;
+}
+
+.brutal-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #000000;
+}
+
+.dark .brutal-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #ffffff;
+}
+
+/* Marquee Infinite Loop */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Global Theme Transitions */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+  border-left: 2px solid #000000;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #18181b;
+  border-left: 2px solid #3f3f46;
+}
+::-webkit-scrollbar-thumb {
+  background: #0047ff;
+  border: 1px solid #000000;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0037cc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+

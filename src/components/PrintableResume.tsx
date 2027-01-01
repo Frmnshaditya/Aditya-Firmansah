@@ -283,6 +283,47 @@ export default function PrintableResume({ isOpen, onClose }: PrintableResumeProp
                       </li>
                     </ul>
                   </div>
+
+                  {/* Kemenag RI Intern */}
+                  <div>
+                    <div className="flex justify-between items-center text-xs gap-2">
+                      <span className="font-bold text-zinc-900">
+                        Web Developer Intern / Pengembang Website – Kementerian Agama RI
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-zinc-500 shrink-0">
+                        September 2026 – Desember 2026 (4 Bulan)
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-zinc-500 italic mt-0.5">
+                      Bayt Al-Qur’an &amp; Museum Istiqlal (BQMI) dan Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ) · TMII, Jakarta
+                    </p>
+                    <div className="mt-1.5 space-y-2 text-zinc-600 text-xs">
+                      <div>
+                        <span className="font-semibold text-zinc-800 block">
+                          1. Pengembangan Website Database Koleksi Museum BQMI
+                        </span>
+                        <ul className="list-disc pl-4 space-y-0.5 mt-0.5">
+                          <li>Merancang dan mengembangkan website untuk pengelolaan database koleksi museum Bayt Al-Qur’an &amp; Museum Istiqlal.</li>
+                          <li>Membuat sistem pengelolaan data koleksi museum agar informasi koleksi dapat terdokumentasi dan dikelola secara digital.</li>
+                          <li>Mengembangkan fitur pengelolaan data untuk mendukung kebutuhan administrasi dan dokumentasi koleksi museum.</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-zinc-800 block">
+                          2. Pengembangan Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ)
+                        </span>
+                        <ul className="list-disc pl-4 space-y-0.5 mt-0.5">
+                          <li>Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia untuk mendukung akses informasi pembelajaran Al-Qur’an bagi penyandang disabilitas.</li>
+                          <li>Mengembangkan fitur informasi kegiatan, pelatihan, pendidikan, dan pendaftaran peserta.</li>
+                          <li>Mengimplementasikan fitur pengelolaan data serta sistem pengajuan dan persetujuan kegiatan.</li>
+                          <li>Memperhatikan aspek aksesibilitas website agar lebih mudah digunakan oleh berbagai kalangan.</li>
+                        </ul>
+                      </div>
+                      <p className="text-[11px] text-zinc-500">
+                        Hasil Proyek: <span className="font-semibold text-zinc-700">https://quraninklusif.lpmqkemenag.id/</span>
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
 

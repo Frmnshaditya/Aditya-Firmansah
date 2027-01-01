@@ -21,11 +21,20 @@ export interface Profile {
   whatsapp: string;
 }
 
+export interface WorkExperienceGroup {
+  title: string;
+  points: string[];
+}
+
 export interface WorkExperience {
   role: string;
   company: string;
+  organization?: string;
+  location?: string;
   period: string;
   description: string[];
+  groups?: WorkExperienceGroup[];
+  projectLink?: { label: string; url: string };
   cvDescription?: string;
   skills: string[];
 }
@@ -63,15 +72,27 @@ export interface Language {
   level: string;
 }
 
+export interface ProjectHighlight {
+  title: string;
+  points: string[];
+}
+
 export interface Project {
   title: string;
+  role?: string;
+  organization?: string;
+  location?: string;
+  period?: string;
   tagline?: string;
   description: string;
   link: string;
+  linkLabel?: string;
   tags: string[];
   category: string;
   badge: string;
   featured?: boolean;
+  fullWidth?: boolean;
+  highlights?: ProjectHighlight[];
   image: string;
 }
 
@@ -113,6 +134,34 @@ export const arsenalSkills = [
 
 export const projects: Project[] = [
   {
+    title: "Layanan Al-Qur’an Inklusif Indonesia (LPMQ)",
+    role: "Web Developer Intern / Pengembang Website",
+    organization: "Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ) — Kementerian Agama RI",
+    location: "TMII, Jakarta",
+    period: "September 2026 – Desember 2026 (4 Bulan)",
+    tagline: "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia untuk mendukung akses informasi pembelajaran Al-Qur’an bagi penyandang disabilitas.",
+    description: "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia (LPMQ) Kementerian Agama RI yang mendukung aksesibilitas bagi penyandang disabilitas.",
+    badge: "LPMQ • KEMENAG RI",
+    category: "Web Application",
+    tags: ["Web Development", "Accessibility", "LPMQ", "Kemenag RI", "Data Management"],
+    link: "https://quraninklusif.lpmqkemenag.id/",
+    linkLabel: "Website Layanan Al-Qur’an Inklusif Indonesia",
+    image: "/assets/aistudio/image_7b84ec37.png",
+    featured: true,
+    fullWidth: true,
+    highlights: [
+      {
+        title: "Pengembangan Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ)",
+        points: [
+          "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia untuk mendukung akses informasi pembelajaran Al-Qur’an bagi penyandang disabilitas.",
+          "Mengembangkan fitur informasi kegiatan, pelatihan, pendidikan, dan pendaftaran peserta.",
+          "Mengimplementasikan fitur pengelolaan data serta sistem pengajuan dan persetujuan kegiatan.",
+          "Memperhatikan aspek aksesibilitas website agar lebih mudah digunakan oleh berbagai kalangan."
+        ]
+      }
+    ]
+  },
+  {
     title: "DompetKu",
     tagline: "Aplikasi web pencatatan keuangan pribadi yang rapi, modern, dan efisien.",
     description: "Aplikasi web pencatatan keuangan pribadi yang dirancang untuk membantu pengguna mengelola dan memantau kondisi finansial dengan lebih mudah, rapi, dan efisien. Memungkinkan pengguna mencatat pemasukan dan pengeluaran secara detail dengan visualisasi grafik interaktif.",
@@ -137,6 +186,38 @@ export const projects: Project[] = [
 ];
 
 export const workExperiences: WorkExperience[] = [
+  {
+    role: "Web Developer Intern / Pengembang Website",
+    company: "Kementerian Agama Republik Indonesia (Kemenag RI)",
+    organization: "Bayt Al-Qur’an & Museum Istiqlal (BQMI) dan Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ)",
+    location: "TMII, Jakarta",
+    period: "September 2026 – Desember 2026 (4 Bulan)",
+    description: [],
+    groups: [
+      {
+        title: "Pengembangan Website Database Koleksi Museum BQMI",
+        points: [
+          "Merancang dan mengembangkan website untuk pengelolaan database koleksi museum Bayt Al-Qur’an & Museum Istiqlal.",
+          "Membuat sistem pengelolaan data koleksi museum agar informasi koleksi dapat terdokumentasi dan dikelola secara digital.",
+          "Mengembangkan fitur pengelolaan data untuk mendukung kebutuhan administrasi dan dokumentasi koleksi museum."
+        ]
+      },
+      {
+        title: "Pengembangan Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ)",
+        points: [
+          "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia untuk mendukung akses informasi pembelajaran Al-Qur’an bagi penyandang disabilitas.",
+          "Mengembangkan fitur informasi kegiatan, pelatihan, pendidikan, dan pendaftaran peserta.",
+          "Mengimplementasikan fitur pengelolaan data serta sistem pengajuan dan persetujuan kegiatan.",
+          "Memperhatikan aspek aksesibilitas website agar lebih mudah digunakan oleh berbagai kalangan."
+        ]
+      }
+    ],
+    projectLink: {
+      label: "Website Layanan Al-Qur’an Inklusif Indonesia",
+      url: "https://quraninklusif.lpmqkemenag.id/"
+    },
+    skills: ["Web Development", "Database System", "Accessibility", "BQMI", "LPMQ", "Data Management"]
+  },
   {
     role: "Crew Store",
     company: "Dimsum Mentai Nakama",

@@ -180,7 +180,7 @@ export default function Hero({ onDownloadResume }: HeroProps) {
           >
             {[
               { label: "AKADEMIK", val: "SEMESTER 7", sub: "UNINDRA Jakarta", icon: Code2 },
-              { label: "APLIKASI PROD", val: "2 PROYEK", sub: "DompetKu & Stoku", icon: Box },
+              { label: "APLIKASI PROD", val: "3 PROYEK", sub: "Kemenag RI, DompetKu, Stoku", icon: Box },
               { label: "SERTIFIKASI", val: "5 SERTIFIKAT", sub: "Telkomsel & MySkill", icon: Sparkles },
               { label: "OPERASIONAL", val: "STOCK OPNAME", sub: "Daily & General SO", icon: Database }
             ].map((stat, idx) => {

@@ -334,6 +334,33 @@ export default function CvExportTemplate() {
                   <li>Memantau ketersediaan stok, mengidentifikasi kebutuhan restock, dan menjaga kerapian area penyimpanan agar operasional efisien.</li>
                 </ul>
               </div>
+
+              {/* Job 4 */}
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#18181b" }}>
+                    Web Developer Intern – Kementerian Agama RI (BQMI &amp; LPMQ)
+                  </span>
+                  <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#71717a", fontWeight: 600 }}>
+                    Sep 2026 – Des 2026 (4 Bulan)
+                  </span>
+                </div>
+                <span style={{ fontSize: "10px", color: "#71717a", fontStyle: "italic", display: "block", marginTop: "1px" }}>
+                  TMII, Jakarta · quraninklusif.lpmqkemenag.id
+                </span>
+                <ul
+                  style={{
+                    margin: "3px 0 0 0",
+                    paddingLeft: "16px",
+                    fontSize: "10px",
+                    color: "#3f3f46",
+                    lineHeight: 1.4,
+                  }}
+                >
+                  <li>Merancang dan mengembangkan website database koleksi museum Bayt Al-Qur’an &amp; Museum Istiqlal (BQMI) untuk dokumentasi dan pengelolaan data digital.</li>
+                  <li>Merancang dan mengembangkan website Layanan Al-Qur’an Inklusif Indonesia (LPMQ) dengan fitur kegiatan, pelatihan, pendidikan, pendaftaran, pengajuan &amp; persetujuan kegiatan, serta aksesibilitas bagi penyandang disabilitas.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

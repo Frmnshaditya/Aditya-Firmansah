@@ -134,32 +134,15 @@ export const arsenalSkills = [
 
 export const projects: Project[] = [
   {
-    title: "Layanan Al-Qur’an Inklusif Indonesia (LPMQ)",
-    role: "Web Developer Intern / Pengembang Website",
-    organization: "Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ) — Kementerian Agama RI",
-    location: "TMII, Jakarta",
-    period: "September 2026 – Desember 2026 (4 Bulan)",
-    tagline: "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia untuk mendukung akses informasi pembelajaran Al-Qur’an bagi penyandang disabilitas.",
+    title: "Al-Qur’an Inklusif (LPMQ)",
+    tagline: "Website layanan informasi & pembelajaran Al-Qur’an bagi penyandang disabilitas di bawah LPMQ Kementerian Agama RI.",
     description: "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia (LPMQ) Kementerian Agama RI yang mendukung aksesibilitas bagi penyandang disabilitas.",
     badge: "LPMQ • KEMENAG RI",
     category: "Web Application",
     tags: ["Web Development", "Accessibility", "LPMQ", "Kemenag RI", "Data Management"],
     link: "https://quraninklusif.lpmqkemenag.id/",
-    linkLabel: "Website Layanan Al-Qur’an Inklusif Indonesia",
     image: "/assets/aistudio/image_7b84ec37.png",
-    featured: true,
-    fullWidth: true,
-    highlights: [
-      {
-        title: "Pengembangan Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ)",
-        points: [
-          "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia untuk mendukung akses informasi pembelajaran Al-Qur’an bagi penyandang disabilitas.",
-          "Mengembangkan fitur informasi kegiatan, pelatihan, pendidikan, dan pendaftaran peserta.",
-          "Mengimplementasikan fitur pengelolaan data serta sistem pengajuan dan persetujuan kegiatan.",
-          "Memperhatikan aspek aksesibilitas website agar lebih mudah digunakan oleh berbagai kalangan."
-        ]
-      }
-    ]
+    featured: true
   },
   {
     title: "DompetKu",

@@ -66,7 +66,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid with Stagger & Rich Hover */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           <AnimatePresence>
             {filteredProjects.map((project, idx) => (
               <motion.div

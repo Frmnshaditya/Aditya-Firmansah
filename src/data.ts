@@ -119,7 +119,7 @@ export const projects: Project[] = [
     badge: "FINANCIAL SYSTEM",
     category: "Web Application",
     tags: ["React", "Tailwind CSS", "Data Visualization", "Budget Tracking", "Cloud Run"],
-    link: "https://fintrack-personal-finance-manager-967120641936.asia-southeast1.run.app/",
+    link: "https://dompetku.vowsss.com",
     image: dompetkuImg,
     featured: true
   },

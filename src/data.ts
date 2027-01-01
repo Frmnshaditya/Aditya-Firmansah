@@ -157,9 +157,9 @@ export const projects: Project[] = [
         caption: "Halaman utama Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ) — Kementerian Agama RI."
       },
       {
-        src: "/assets/aistudio/image_d0597d4c.png",
+        src: "/assets/aistudio/lpmq_dev_blurred.png",
         label: "Development",
-        caption: "Proses pengembangan backend (server.ts) dan pratinjau tampilan responsif mobile."
+        caption: "Proses pengembangan backend dan pratinjau tampilan responsif mobile."
       }
     ]
   },
@@ -180,9 +180,9 @@ export const projects: Project[] = [
         caption: "Halaman utama aplikasi web pencatatan keuangan pribadi DompetKu."
       },
       {
-        src: "/assets/aistudio/image_334de05e.png",
+        src: "/assets/aistudio/dompetku_dev_blurred.png",
         label: "Development",
-        caption: "Proses pengembangan styling (index.css) dan pratinjau halaman login mobile DompetKu."
+        caption: "Proses pengembangan tampilan dan pratinjau halaman login mobile DompetKu."
       }
     ]
   },

@@ -77,6 +77,12 @@ export interface ProjectHighlight {
   points: string[];
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  caption: string;
+  label?: string;
+}
+
 export interface Project {
   title: string;
   role?: string;
@@ -93,6 +99,7 @@ export interface Project {
   featured?: boolean;
   fullWidth?: boolean;
   highlights?: ProjectHighlight[];
+  gallery?: ProjectGalleryItem[];
   image: string;
 }
 
@@ -142,7 +149,19 @@ export const projects: Project[] = [
     tags: ["Web Development", "Accessibility", "LPMQ", "Kemenag RI", "Data Management"],
     link: "https://quraninklusif.lpmqkemenag.id/",
     image: "/assets/aistudio/image_7b84ec37.png",
-    featured: true
+    featured: true,
+    gallery: [
+      {
+        src: "/assets/aistudio/image_7b84ec37.png",
+        label: "Tampilan Web",
+        caption: "Halaman utama Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ) — Kementerian Agama RI."
+      },
+      {
+        src: "/assets/aistudio/image_d0597d4c.png",
+        label: "Development",
+        caption: "Proses pengembangan backend (server.ts) dan pratinjau tampilan responsif mobile."
+      }
+    ]
   },
   {
     title: "DompetKu",
@@ -153,7 +172,19 @@ export const projects: Project[] = [
     tags: ["React", "Tailwind CSS", "Data Visualization", "Budget Tracking", "Cloud Run"],
     link: "https://dompetku.vowsss.com",
     image: dompetkuImg,
-    featured: true
+    featured: true,
+    gallery: [
+      {
+        src: dompetkuImg,
+        label: "Tampilan Web",
+        caption: "Halaman utama aplikasi web pencatatan keuangan pribadi DompetKu."
+      },
+      {
+        src: "/assets/aistudio/image_334de05e.png",
+        label: "Development",
+        caption: "Proses pengembangan styling (index.css) dan pratinjau halaman login mobile DompetKu."
+      }
+    ]
   },
   {
     title: "Stoku",

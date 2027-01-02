@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Download, Loader2, Check, Send, ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { X, Sun, Moon, Download, Loader2, Check, Send, ArrowRight } from "lucide-react";
 import { useCvDownload } from "../context/CvDownloadContext";
 
 interface NavbarProps {
@@ -9,35 +8,42 @@ interface NavbarProps {
   onDownloadResume?: () => void;
 }
 
+const primaryNavItems = [
+  { id: "home", label: "HOME" },
+  { id: "about", label: "ABOUT" },
+  { id: "skills", label: "SKILLS" },
+  { id: "projects", label: "PROJECTS" },
+  { id: "experience", label: "EXPERIENCE" },
+  { id: "contact", label: "CONTACT" }
+];
+
+const drawerItems = [
+  { id: "home", label: "HOME", desc: "Identitas & Ringkasan" },
+  { id: "about", label: "ABOUT", desc: "Profil & Latar Belakang" },
+  { id: "skills", label: "TECH STACK", desc: "Frontend, Backend, DB & Tools" },
+  { id: "projects", label: "PROJECTS", desc: "Selected Works (4 Proyek)" },
+  { id: "experience", label: "EXPERIENCE", desc: "Magang, Freelance & Kerja" },
+  { id: "education", label: "EDUCATION", desc: "Riwayat Pendidikan" },
+  { id: "certification", label: "CERTIFICATIONS", desc: "Sertifikasi & Pelatihan" },
+  { id: "additional-skills", label: "ADDITIONAL SKILLS", desc: "Kemampuan Pendukung" },
+  { id: "contact", label: "CONTACT", desc: "Email, WhatsApp & Sosmed" }
+];
+
 export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { downloadCv, isDownloading, downloadStatus } = useCvDownload();
-
-  const menuItems = [
-    { id: "home", label: "HELLO", desc: "Hero & Identitas" },
-    { id: "about", label: "WHO AM I?", desc: "Profil & Latar Belakang" },
-    { id: "skills", label: "SKILLS", desc: "Keahlian & Arsenal" },
-    { id: "projects", label: "WORK", desc: "Proyek Nyata" },
-    { id: "experience", label: "EXPERIENCE", desc: "Pengalaman Kerja" },
-    { id: "organization", label: "LEADERSHIP", desc: "Organisasi" },
-    { id: "education", label: "ACADEMICS", desc: "Pendidikan & UNINDRA" },
-    { id: "certification", label: "CERTIFICATES", desc: "Sertifikasi & Pelatihan" },
-    { id: "contact", label: "CONTACT", desc: "Kontak & Chat" },
-  ];
 
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const sections = menuItems.map((item) => document.getElementById(item.id));
-          const scrollPosition = window.scrollY + 200;
-
-          for (let i = sections.length - 1; i >= 0; i--) {
-            const section = sections[i];
-            if (section && section.offsetTop <= scrollPosition) {
-              setActiveSection(menuItems[i].id);
+          const scrollPosition = window.scrollY + 180;
+          for (let i = primaryNavItems.length - 1; i >= 0; i--) {
+            const el = document.getElementById(primaryNavItems[i].id);
+            if (el && el.offsetTop <= scrollPosition) {
+              setActiveSection(primaryNavItems[i].id);
               break;
             }
           }
@@ -48,9 +54,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-      }
+      if (e.key === "Escape") setIsOpen(false);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -61,106 +65,87 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
     };
   }, []);
 
-  const scrollToTarget = (id: string) => {
-    setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const navOffset = 76;
-      const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-      const offsetPosition = Math.max(0, elementPosition - navOffset);
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  };
-
   const handleNavClick = (id: string) => {
     setActiveSection(id);
     setIsOpen(false);
-    
-    // Immediate and delayed scroll to guarantee execution regardless of drawer transition
-    scrollToTarget(id);
-    setTimeout(() => {
-      scrollToTarget(id);
-    }, 150);
+    const element = document.getElementById(id);
+    if (element) {
+      const navOffset = 72;
+      const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - navOffset);
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   return (
     <header
       id="navbar"
-      className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-black border-b-[3px] border-black dark:border-white transition-colors duration-150"
+      className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-black border-b-2 border-black dark:border-white transition-colors duration-150"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        {/* Left Side: Hamburger trigger & Brand HELLO! */}
-        <div className="flex items-center gap-4 sm:gap-6">
-          <motion.button
-            whileTap={{ scale: 0.9 }}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+        {/* Left: Hamburger + Wordmark */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Buka navigasi menu"
-            className="p-2 -ml-2 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 -ml-1.5 sm:-ml-2 text-black dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer shrink-0"
           >
             {isOpen ? (
-              <X className="w-7 h-7 stroke-[3]" />
+              <X className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
             ) : (
-              <div className="flex flex-col gap-1.5 w-6 sm:w-7 justify-center py-1">
-                <span className="h-[3.5px] w-full bg-black dark:bg-white transition-all"></span>
-                <span className="h-[3.5px] w-full bg-black dark:bg-white transition-all"></span>
-                <span className="h-[3.5px] w-full bg-black dark:bg-white transition-all"></span>
+              <div className="flex flex-col gap-1.5 w-5 sm:w-6 justify-center py-0.5">
+                <span className="h-[2.5px] w-full bg-black dark:bg-white" />
+                <span className="h-[2.5px] w-full bg-black dark:bg-white" />
+                <span className="h-[2.5px] w-full bg-black dark:bg-white" />
               </div>
             )}
-          </motion.button>
+          </button>
 
-          {/* HELLO! Brand Heading */}
-          <div
+          <button
+            type="button"
             onClick={() => handleNavClick("home")}
-            className="cursor-pointer select-none group flex items-center"
+            className="cursor-pointer select-none flex items-center text-left min-w-0"
           >
-            <span className="font-['Archivo_Black',sans-serif] font-black text-2xl sm:text-3xl tracking-tight text-black dark:text-white uppercase transition-transform group-hover:skew-x-[-4deg]">
-              HELLO!
+            <span className="font-['Archivo_Black',sans-serif] font-black text-[13px] sm:text-base lg:text-[15px] xl:text-lg tracking-tight text-black dark:text-white uppercase whitespace-nowrap truncate hover:text-[#0047ff] transition-colors">
+              ADITYA FIRMANSAH
             </span>
-          </div>
+          </button>
         </div>
 
-        {/* Desktop Quick Menu */}
-        <nav className="hidden lg:flex items-center gap-1.5">
-          {menuItems.slice(1, 6).map((item) => (
-            <motion.button
+        {/* Center: Primary Navigation */}
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0" aria-label="Navigasi utama">
+          {primaryNavItems.map((item) => (
+            <button
               key={item.id}
-              whileHover={{ scale: 1.05, y: -1 }}
-              whileTap={{ scale: 0.95 }}
+              type="button"
               onClick={() => handleNavClick(item.id)}
-              className={`px-3 py-1.5 text-xs font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
+              className={`px-2 xl:px-3 py-1.5 text-[11px] xl:text-xs font-mono font-bold tracking-wider uppercase whitespace-nowrap transition-colors cursor-pointer border-2 ${
                 activeSection === item.id
-                  ? "bg-[#0047ff] text-white border-2 border-black shadow-[2px_2px_0px_#000] dark:border-white dark:shadow-[2px_2px_0px_#fff]"
-                  : "text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10"
+                  ? "bg-[#0047ff] text-white border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff]"
+                  : "border-transparent text-black dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900"
               }`}
             >
               {item.label}
-            </motion.button>
+            </button>
           ))}
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme Toggle */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
+        {/* Right: Theme + CV + Contact */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 border-2 border-black dark:border-white bg-white dark:bg-black text-black dark:text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 transition-all cursor-pointer"
+            className="p-1.5 sm:p-2 border-2 border-black dark:border-white bg-white dark:bg-black text-black dark:text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
             aria-label={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
-            {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-black" />}
-          </motion.button>
+            {darkMode ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black" />}
+          </button>
 
-          {/* Download CV */}
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <button
+            type="button"
             onClick={() => downloadCv()}
             disabled={isDownloading}
-            className="hidden sm:flex items-center gap-1.5 bg-white dark:bg-zinc-900 text-black dark:text-white border-2 border-black dark:border-white px-3.5 py-2 text-xs font-mono font-bold tracking-wider uppercase shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#000] transition-all cursor-pointer disabled:opacity-50"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-white dark:bg-zinc-900 text-black dark:text-white border-2 border-black dark:border-white px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-xs font-mono font-bold tracking-wider uppercase whitespace-nowrap shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
           >
             {isDownloading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0047ff]" />
@@ -170,75 +155,63 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
               <Download className="w-3.5 h-3.5" />
             )}
             <span>CV</span>
-          </motion.button>
+          </button>
 
-          {/* SAY HELLO CTA Button */}
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <button
+            type="button"
             onClick={() => handleNavClick("contact")}
-            className="flex items-center gap-2 bg-[#0047ff] text-white px-4 sm:px-5 py-2 border-2 border-black dark:border-white text-xs sm:text-sm font-['Archivo_Black',sans-serif] font-black uppercase tracking-wider shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-[#0047ff] text-white px-2.5 sm:px-3.5 xl:px-4 py-1.5 border-2 border-black dark:border-white text-[10px] sm:text-xs font-['Archivo_Black',sans-serif] font-black uppercase tracking-wider whitespace-nowrap shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
           >
-            <Send className="w-3.5 h-3.5 hidden xs:inline" />
-            <span>SAY HELLO</span>
-          </motion.button>
+            <Send className="w-3.5 h-3.5 hidden xl:inline" />
+            <span>HIRE ME</span>
+          </button>
         </div>
       </div>
 
-      {/* Slide-out / Dropdown Menu Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="border-t-[3px] border-black dark:border-white bg-white dark:bg-black overflow-hidden shadow-2xl"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {menuItems.map((item, idx) => (
-                <motion.button
-                  key={item.id}
-                  whileHover={{ scale: 1.02, x: 3 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => handleNavClick(item.id)}
-                  className={`p-4 border-2 border-black dark:border-white text-left font-['Archivo_Black',sans-serif] text-base uppercase tracking-wider flex items-center justify-between transition-all cursor-pointer ${
-                    activeSection === item.id
-                      ? "bg-[#0047ff] text-white shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff]"
-                      : "bg-white dark:bg-zinc-900 text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                  }`}
-                >
-                  <div className="flex flex-col">
-                    <span className="text-sm sm:text-base">{item.label}</span>
-                    <span className="font-mono text-[10px] font-normal normal-case opacity-70 tracking-normal">
-                      {item.desc}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs opacity-60">0{idx + 1}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </motion.button>
-              ))}
+      {/* Dropdown Navigation Drawer */}
+      {isOpen && (
+        <div className="border-t-2 border-black dark:border-white bg-white dark:bg-black shadow-xl">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {drawerItems.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`p-3.5 border-2 border-black dark:border-white text-left flex items-center justify-between transition-colors cursor-pointer ${
+                  activeSection === item.id
+                    ? "bg-[#0047ff] text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]"
+                    : "bg-white dark:bg-zinc-900 text-black dark:text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                }`}
+              >
+                <div className="flex flex-col">
+                  <span className="font-['Archivo_Black',sans-serif] text-sm uppercase tracking-wider">
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-[10px] opacity-75">{item.desc}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs opacity-60">0{idx + 1}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              </button>
+            ))}
 
-              <div className="sm:col-span-2 lg:col-span-3 pt-2 flex flex-col sm:flex-row gap-3">
-                <motion.button
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => {
-                    setIsOpen(false);
-                    downloadCv();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black py-3.5 border-2 border-black dark:border-white text-xs font-mono font-bold tracking-widest uppercase shadow-[4px_4px_0px_#0047ff] cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>DOWNLOAD CURRICULUM VITAE (PDF)</span>
-                </motion.button>
-              </div>
+            <div className="sm:col-span-2 lg:col-span-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  downloadCv();
+                }}
+                className="w-full flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black py-3 border-2 border-black dark:border-white text-xs font-mono font-bold tracking-widest uppercase shadow-[3px_3px_0px_#0047ff] cursor-pointer hover:bg-[#0047ff] hover:text-white transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                <span>DOWNLOAD CURRICULUM VITAE (PDF)</span>
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

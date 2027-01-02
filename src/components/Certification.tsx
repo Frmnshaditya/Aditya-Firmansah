@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef, type PointerEvent, type WheelEvent } from "react";
 import {
-  Globe2,
-  CheckCircle,
   X,
   ArrowUpRight,
   ZoomIn,
@@ -14,7 +12,7 @@ import {
   Maximize2,
   MapPin
 } from "lucide-react";
-import { certifications, languages, additionalInfo } from "../data";
+import { certifications } from "../data";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 3;
@@ -176,20 +174,18 @@ export default function Certification() {
   const activeFileId = activeCert ? getDriveFileId(activeCert.link) : null;
 
   return (
-    <section id="certification" className="py-20 sm:py-28 bg-white dark:bg-black transition-colors border-b-[3px] border-black dark:border-white relative overflow-hidden">
+    <section id="certification" className="py-16 sm:py-24 bg-white dark:bg-black transition-colors border-b-2 border-black dark:border-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="mb-12 sm:mb-16">
-          <div className="inline-block mb-3 -rotate-2">
-            <span className="inline-block bg-white dark:bg-zinc-900 text-black dark:text-white font-['Archivo_Black',sans-serif] font-black text-xs uppercase tracking-widest px-3.5 py-1 border-[2.5px] border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]">
-              CERTIFIED SKILLS
-            </span>
-          </div>
+        <div className="mb-10 sm:mb-12">
+          <span className="inline-block bg-white dark:bg-zinc-900 text-black dark:text-white font-mono text-[11px] font-black uppercase tracking-widest px-3 py-1 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] mb-3">
+            07 • CERTIFICATIONS
+          </span>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-['Archivo_Black',sans-serif] font-black text-4xl sm:text-5xl md:text-6xl text-black dark:text-white uppercase tracking-tight">
-              SERTIFIKASI & PELATIHAN
+            <h2 className="font-['Archivo_Black',sans-serif] font-black text-3xl sm:text-4xl md:text-5xl text-black dark:text-white uppercase tracking-tight">
+              LEARNING &amp; DEVELOPMENT
             </h2>
             <p className="font-mono text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
               Klik sertifikat untuk memperbesar (Zoom)
@@ -553,59 +549,6 @@ export default function Certification() {
               </div>
             </div>
           )}
-
-        {/* Languages & Additional Info */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Languages */}
-          <div className="bg-zinc-50 dark:bg-zinc-900 border-[3px] border-black dark:border-white p-6 sm:p-8 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff]">
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b-2 border-black dark:border-white">
-              <div className="w-10 h-10 bg-[#0047ff] text-white border-2 border-black flex items-center justify-center">
-                <Globe2 className="w-5 h-5" />
-              </div>
-              <h3 className="font-['Archivo_Black',sans-serif] font-black text-lg text-black dark:text-white uppercase">
-                Languages
-              </h3>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3">
-              {languages.map((lang, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between p-3.5 bg-white dark:bg-zinc-800 border-2 border-black dark:border-white font-mono text-xs font-bold text-black dark:text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] transition-transform duration-150 hover:translate-x-0.5"
-                >
-                  <span className="uppercase">{lang.name}</span>
-                  <span className="bg-[#0047ff] text-white px-2 py-0.5 text-[10px] uppercase font-black shadow-[1px_1px_0px_#000]">
-                    {lang.level}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Additional Info */}
-          <div className="bg-zinc-50 dark:bg-zinc-900 border-[3px] border-black dark:border-white p-6 sm:p-8 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff]">
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b-2 border-black dark:border-white">
-              <div className="w-10 h-10 bg-black dark:bg-white text-white dark:text-black border-2 border-black flex items-center justify-center">
-                <CheckCircle className="w-5 h-5" />
-              </div>
-              <h3 className="font-['Archivo_Black',sans-serif] font-black text-lg text-black dark:text-white uppercase">
-                Profile Highlights
-              </h3>
-            </div>
-
-            <div className="space-y-2.5">
-              {additionalInfo.map((info, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-2.5 font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200 transition-transform duration-150 hover:translate-x-0.5"
-                >
-                  <span className="text-[#0047ff] font-black text-sm">✓</span>
-                  <span>{info}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
 
       </div>
     </section>

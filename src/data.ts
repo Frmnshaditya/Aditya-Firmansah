@@ -6,8 +6,11 @@ import stokuImg from "./assets/images/Stoku.png";
 export interface Profile {
   name: string;
   brandTitle: string;
+  roleHeadline: string;
   subHeadline: string;
   creativeManifesto: string;
+  focusAreas: string[];
+  heroTags: string[];
   titles: string[];
   bio: string;
   avatar: string;
@@ -19,6 +22,16 @@ export interface Profile {
   tiktok: string;
   instagram: string;
   whatsapp: string;
+  linkedin?: string;
+  github?: string;
+}
+
+export interface TechStackGroup {
+  number: string;
+  title: string;
+  tag?: string;
+  description: string;
+  items: string[];
 }
 
 export interface WorkExperienceGroup {
@@ -32,6 +45,7 @@ export interface WorkExperience {
   organization?: string;
   location?: string;
   period: string;
+  type?: string;
   description: string[];
   groups?: WorkExperienceGroup[];
   projectLink?: { label: string; url: string };
@@ -84,6 +98,7 @@ export interface ProjectGalleryItem {
 }
 
 export interface Project {
+  number: string;
   title: string;
   role?: string;
   organization?: string;
@@ -91,10 +106,13 @@ export interface Project {
   period?: string;
   tagline?: string;
   description: string;
+  contributionsTitle?: string;
+  contributions?: string[];
   link: string;
   linkLabel?: string;
+  github?: string;
   tags: string[];
-  category: string;
+  category: "Professional Project" | "Personal Project" | "Freelance";
   badge: string;
   featured?: boolean;
   fullWidth?: boolean;
@@ -106,125 +124,194 @@ export interface Project {
 export const profileData: Profile = {
   name: "ADITYA FIRMANSAH",
   brandTitle: "ADITYA FIRMANSAH",
-  subHeadline: "Mahasiswa S1 Sistem Informasi (Semester 7) di Universitas Indraprasta PGRI (UNINDRA) & Aspiring Front-End Developer.",
-  creativeManifesto: "Menggabungkan perancangan sistem informasi yang terstruktur dengan pengembangan antarmuka web modern yang responsif, fungsional, dan ramah pengguna.",
-  titles: [
-    "S1 Sistem Informasi (Semester 7)",
-    "Aspiring Front-End Developer",
-    "Web Developer & UI/UX Enthusiast",
-    "Digital Administration & Operations"
+  roleHeadline: "WEB DEVELOPER",
+  subHeadline: "Frontend Development • Backend Fundamentals • Information Systems",
+  creativeManifesto:
+    "Mengembangkan website dan sistem informasi yang fungsional, responsif, dan berorientasi pada kebutuhan pengguna.",
+  focusAreas: [
+    "Web Development",
+    "Information Systems",
+    "Frontend & Backend Fundamentals"
   ],
-  bio: "Mahasiswa S1 Sistem Informasi Semester 7 di Universitas Indraprasta PGRI (UNINDRA) dengan minat dalam pengembangan web, sistem informasi, dan teknologi informasi. Memiliki pengalaman kerja operasional, kemampuan adaptasi yang baik, teliti, disiplin, dan mampu bekerja secara tim maupun mandiri.",
+  heroTags: ["React.js", "JavaScript", "Tailwind CSS", "Database"],
+  titles: [
+    "Web Developer",
+    "Frontend Development",
+    "Backend Fundamentals",
+    "Information Systems"
+  ],
+  bio: "Mahasiswa aktif S1 Sistem Informasi di Universitas Indraprasta PGRI (UNINDRA) dengan fokus pada pengembangan website (Frontend & Backend Fundamentals) dan sistem informasi. Memiliki pengalaman magang pengembangan website di Kementerian Agama RI (BQMI & LPMQ), layanan freelance pembuatan undangan digital, serta membangun aplikasi web mandiri yang terstruktur dan responsif.",
   avatar: avatarImg,
   iconLogo: iconAdit,
   email: "firmansyahaditya384@gmail.com",
   phone: "085285538963",
   location: "Tangerang Selatan & Jakarta, Indonesia",
-  education: "Mahasiswa Aktif Semester 7, Program Studi Sistem Informasi, Universitas Indraprasta PGRI (UNINDRA)",
+  education:
+    "Mahasiswa Aktif Semester 7, Program Studi Sistem Informasi, Universitas Indraprasta PGRI (UNINDRA)",
   tiktok: "https://www.tiktok.com/@firmansh0_?_r=1&_t=ZS-98DIvFY2crs",
   instagram: "https://www.instagram.com/adityafrmnsah_?igsh=MWZudW9mcmVuYmR0",
   whatsapp: "https://wa.me/6285285538963"
 };
 
-export const arsenalSkills = [
-  { name: "FRONTEND / REACT", color: "blue", rotation: "-rotate-1" },
-  { name: "TAILWIND CSS", color: "white", rotation: "rotate-2" },
-  { name: "JAVASCRIPT (ES6+)", color: "black", rotation: "-rotate-2" },
-  { name: "UI/UX & FIGMA", color: "blue", rotation: "rotate-1" },
-  { name: "SYSTEM ANALYSIS", color: "white", rotation: "-rotate-1" },
-  { name: "DATABASE MANAGEMENT", color: "black", rotation: "rotate-2" },
-  { name: "DIGITAL ADMINISTRATION", color: "blue", rotation: "-rotate-2" },
-  { name: "MICROSOFT OFFICE", color: "white", rotation: "rotate-1" },
-  { name: "DAILY STOCK OPNAME (SO)", color: "black", rotation: "-rotate-1" },
-  { name: "GENERAL STOCK OPNAME", color: "blue", rotation: "rotate-2" }
+export const techStackGroups: TechStackGroup[] = [
+  {
+    number: "01",
+    title: "Frontend Development",
+    tag: "Main Focus",
+    description: "Membangun antarmuka web modern, responsif, dan ramah pengguna.",
+    items: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS"]
+  },
+  {
+    number: "02",
+    title: "Backend Development",
+    tag: "Fundamentals",
+    description: "Implementasi dasar server, routing, dan integrasi API pada proyek web.",
+    items: ["Node.js", "Express.js", "REST API"]
+  },
+  {
+    number: "03",
+    title: "Database Management",
+    description: "Pengelolaan dan perancangan struktur data aplikasi serta sistem informasi.",
+    items: ["MySQL", "Firebase", "Database Design"]
+  },
+  {
+    number: "04",
+    title: "Design & Development Tools",
+    description: "Alat pendukung desain antarmuka, pengembangan, dan manajemen kode.",
+    items: ["Figma", "Git", "GitHub", "VS Code"]
+  }
 ];
 
 export const projects: Project[] = [
   {
-    title: "Al-Qur’an Inklusif (LPMQ)",
-    tagline: "Website layanan informasi & pembelajaran Al-Qur’an bagi penyandang disabilitas di bawah LPMQ Kementerian Agama RI.",
-    description: "Merancang dan mengembangkan website layanan Al-Qur’an Inklusif Indonesia (LPMQ) Kementerian Agama RI yang mendukung aksesibilitas bagi penyandang disabilitas.",
-    badge: "LPMQ • KEMENAG RI",
-    category: "Web Application",
-    tags: ["Web Development", "Accessibility", "LPMQ", "Kemenag RI", "Data Management"],
+    number: "01",
+    title: "Al-Qur’an Inklusif",
+    organization: "LPMQ, Kementerian Agama RI",
+    location: "TMII, Jakarta",
+    tagline:
+      "Website layanan informasi dan pembelajaran Al-Qur’an bagi penyandang disabilitas yang dikembangkan untuk mendukung akses informasi, kegiatan, pelatihan, dan pendidikan.",
+    description:
+      "Website layanan informasi dan pembelajaran Al-Qur’an bagi penyandang disabilitas yang dikembangkan untuk mendukung akses informasi, kegiatan, pelatihan, dan pendidikan.",
+    contributionsTitle: "Kontribusi",
+    contributions: [
+      "Pengembangan fitur informasi kegiatan dan pendidikan.",
+      "Implementasi sistem pendaftaran peserta.",
+      "Pengembangan sistem pengajuan dan persetujuan kegiatan.",
+      "Implementasi aksesibilitas website."
+    ],
+    badge: "PROFESSIONAL PROJECT",
+    category: "Professional Project",
+    tags: ["Web Development", "Database", "Accessibility"],
     link: "https://quraninklusif.lpmqkemenag.id/",
+    linkLabel: "quraninklusif.lpmqkemenag.id",
     image: "/assets/aistudio/image_7b84ec37.png",
     featured: true,
     gallery: [
       {
         src: "/assets/aistudio/image_7b84ec37.png",
         label: "Tampilan Web",
-        caption: "Halaman utama Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ) — Kementerian Agama RI."
+        caption:
+          "Halaman utama Website Layanan Al-Qur’an Inklusif Indonesia (LPMQ) — Kementerian Agama RI."
       },
       {
         src: "/assets/aistudio/lpmq_dev_blurred.png",
         label: "Development",
-        caption: "Proses pengembangan backend dan pratinjau tampilan responsif mobile."
+        caption:
+          "Proses pengembangan backend dan pratinjau tampilan responsif mobile."
       }
     ]
   },
   {
+    number: "02",
     title: "DompetKu",
-    tagline: "Aplikasi web pencatatan keuangan pribadi yang rapi, modern, dan efisien.",
-    description: "Aplikasi web pencatatan keuangan pribadi yang dirancang untuk membantu pengguna mengelola dan memantau kondisi finansial dengan lebih mudah, rapi, dan efisien. Memungkinkan pengguna mencatat pemasukan dan pengeluaran secara detail dengan visualisasi grafik interaktif.",
-    badge: "FINANCIAL SYSTEM",
-    category: "Web Application",
-    tags: ["React", "Tailwind CSS", "Data Visualization", "Budget Tracking", "Cloud Run"],
+    tagline:
+      "Aplikasi pengelolaan keuangan pribadi berbasis web untuk mencatat pemasukan dan pengeluaran berdasarkan kategori, sumber, nominal, dan tujuan transaksi.",
+    description:
+      "Aplikasi pengelolaan keuangan pribadi berbasis web untuk mencatat pemasukan dan pengeluaran berdasarkan kategori, sumber, nominal, dan tujuan transaksi.",
+    contributionsTitle: "Fokus Pengembangan",
+    contributions: [
+      "Pencatatan transaksi keuangan.",
+      "Pengelompokan pemasukan dan pengeluaran.",
+      "Pengelolaan data keuangan.",
+      "Antarmuka yang responsif dan mudah digunakan."
+    ],
+    badge: "PERSONAL PROJECT",
+    category: "Personal Project",
+    tags: ["React", "Tailwind CSS", "Firebase"],
     link: "https://dompetku.vowsss.com",
+    linkLabel: "dompetku.vowsss.com",
     image: dompetkuImg,
     featured: true,
     gallery: [
       {
         src: dompetkuImg,
         label: "Tampilan Web",
-        caption: "Halaman utama aplikasi web pencatatan keuangan pribadi DompetKu."
+        caption:
+          "Halaman utama aplikasi web pencatatan keuangan pribadi DompetKu."
       },
       {
         src: "/assets/aistudio/dompetku_dev_blurred.png",
         label: "Development",
-        caption: "Proses pengembangan tampilan dan pratinjau halaman login mobile DompetKu."
+        caption:
+          "Proses pengembangan tampilan dan pratinjau halaman login mobile DompetKu."
       }
     ]
   },
   {
+    number: "03",
     title: "Stoku",
-    tagline: "Sistem inventaris & audit fisik (stock opname) cerdas untuk UMKM & ritel.",
-    description: "Membantu UMKM & ritel melacak stok barang masuk-keluar secara akurat, menghitung otomatis selisih audit fisik (stock opname), dan menghasilkan laporan profesional secara instan.",
-    badge: "SYSTEM DASHBOARD",
-    category: "System Dashboard",
-    tags: ["React", "Tailwind CSS", "Inventory Management", "Stock Opname", "Audit System"],
+    tagline:
+      "Sistem inventaris dan audit fisik yang dirancang untuk membantu pengelolaan persediaan barang serta proses stock opname pada UMKM dan bisnis ritel.",
+    description:
+      "Sistem inventaris dan audit fisik yang dirancang untuk membantu pengelolaan persediaan barang serta proses stock opname pada UMKM dan bisnis ritel.",
+    contributionsTitle: "Fokus Pengembangan",
+    contributions: [
+      "Pengelolaan data inventaris.",
+      "Pencatatan stok barang.",
+      "Pemantauan persediaan.",
+      "Dukungan proses audit dan stock opname."
+    ],
+    badge: "PERSONAL PROJECT",
+    category: "Personal Project",
+    tags: ["React", "Tailwind CSS", "Inventory Management"],
     link: "https://untitled-855486850037.asia-southeast1.run.app/",
     image: stokuImg,
     featured: true
   },
   {
+    number: "04",
     title: "Vowsss Digital Invitation",
     role: "Freelance Web Developer",
-    tagline: "Layanan pembuatan website undangan digital modern, elegan, personal, dan responsif untuk berbagai momen istimewa.",
-    description: "Mengembangkan dan mengelola platform jasa undangan digital Vowsss Digital Invitation mulai dari perancangan UI/UX, pengembangan website responsif, komunikasi klien, manajemen proyek, hingga pengelolaan bisnis digital.",
-    badge: "FREELANCE WEB DEV",
-    category: "Freelance Web",
-    tags: [
-      "Website Development",
-      "UI/UX Design",
-      "Responsive Web Design",
-      "Client Communication",
-      "Project Management",
-      "Digital Business Management"
+    tagline:
+      "Layanan freelance pembuatan website undangan pernikahan digital dengan desain modern, elegan, personal, dan responsif sesuai kebutuhan pelanggan.",
+    description:
+      "Layanan freelance pembuatan website undangan pernikahan digital dengan desain modern, elegan, personal, dan responsif sesuai kebutuhan pelanggan.",
+    contributionsTitle: "Kontribusi",
+    contributions: [
+      "Pengembangan website undangan digital.",
+      "Perancangan UI/UX.",
+      "Penyesuaian desain sesuai permintaan pelanggan.",
+      "Pengelolaan komunikasi dan kebutuhan proyek."
     ],
+    badge: "FREELANCE",
+    category: "Freelance",
+    tags: ["Website Development", "UI/UX", "Responsive Design"],
     link: "https://vowsssdigital.vowsss.com",
+    linkLabel: "vowsssdigital.vowsss.com",
     image: "/assets/aistudio/image_7eba9ae9.png",
     featured: true,
     gallery: [
       {
         src: "/assets/aistudio/image_7eba9ae9.png",
         label: "Tampilan Web",
-        caption: "Halaman utama website Vowsss Digital Invitation (vowsssdigital.vowsss.com)."
+        caption:
+          "Halaman utama website Vowsss Digital Invitation (vowsssdigital.vowsss.com)."
       },
       {
         src: "/assets/aistudio/vowsss_dev_blurred.png",
         label: "Development",
-        caption: "Proses pengembangan tampilan dan pratinjau responsif mobile Vowsss Digital Invitation."
+        caption:
+          "Proses pengembangan tampilan dan pratinjau responsif mobile Vowsss Digital Invitation."
       }
     ]
   }
@@ -234,9 +321,11 @@ export const workExperiences: WorkExperience[] = [
   {
     role: "Web Developer Intern / Pengembang Website",
     company: "Kementerian Agama Republik Indonesia (Kemenag RI)",
-    organization: "Bayt Al-Qur’an & Museum Istiqlal (BQMI) dan Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ)",
+    organization:
+      "Bayt Al-Qur’an & Museum Istiqlal (BQMI) dan Lajnah Pentashihan Mushaf Al-Qur’an (LPMQ)",
     location: "TMII, Jakarta",
     period: "September 2026 – Desember 2026 (4 Bulan)",
+    type: "Internship",
     description: [],
     groups: [
       {
@@ -261,12 +350,37 @@ export const workExperiences: WorkExperience[] = [
       label: "Website Layanan Al-Qur’an Inklusif Indonesia",
       url: "https://quraninklusif.lpmqkemenag.id/"
     },
-    skills: ["Web Development", "Database System", "Accessibility", "BQMI", "LPMQ", "Data Management"]
+    skills: ["Web Development", "Database System", "Accessibility", "BQMI", "LPMQ"]
+  },
+  {
+    role: "Freelance Web Developer",
+    company: "Vowsss Digital Invitation",
+    period: "Freelance Service",
+    type: "Freelance",
+    description: [
+      "Mengembangkan website undangan pernikahan digital dengan desain modern, elegan, personal, dan responsif.",
+      "Merancang antarmuka UI/UX serta menyesuaikan fitur dan tampilan sesuai permintaan pelanggan.",
+      "Mengelola komunikasi klien, alur revisi, dan kebutuhan proyek dari perencanaan hingga rilis.",
+      "Mengelola operasional layanan digital secara mandiri dan terstruktur."
+    ],
+    projectLink: {
+      label: "Vowsss Digital Invitation",
+      url: "https://vowsssdigital.vowsss.com"
+    },
+    skills: [
+      "Website Development",
+      "UI/UX Design",
+      "Responsive Web Design",
+      "Client Communication",
+      "Project Management",
+      "Digital Business Management"
+    ]
   },
   {
     role: "Crew Store",
     company: "Dimsum Mentai Nakama",
     period: "April 2026 – Juli 2026",
+    type: "Supporting Experience",
     description: [
       "Melakukan pengecekan dan penghitungan stok barang secara rutin, mulai dari bahan essential hingga berbagai kebutuhan operasional toko.",
       "Melaksanakan Daily Stock Opname (Daily SO) untuk memastikan jumlah stok aktual sesuai dengan catatan persediaan.",
@@ -277,12 +391,13 @@ export const workExperiences: WorkExperience[] = [
       "Menjaga kerapian area kerja dan penyimpanan barang agar proses pengecekan dan pengelolaan stok berjalan efisien.",
       "Berkoordinasi dengan tim dalam pengelolaan stok dan pelaksanaan kegiatan operasional toko sesuai SOP."
     ],
-    skills: ["Stock Opname", "Inventory", "Stock Management", "Data Checking", "Restock", "SOP", "Teamwork"]
+    skills: ["Stock Opname", "Inventory", "Data Checking", "SOP", "Teamwork"]
   },
   {
     role: "Admin Media Sosial",
     company: "Nafa Laundry",
     period: "Februari 2025 – Agustus 2025 (7 Bulan)",
+    type: "Supporting Experience",
     description: [
       "Mengelola dan memperbarui konten media sosial perusahaan.",
       "Membuat dan mengunggah konten promosi untuk menarik pelanggan.",
@@ -293,12 +408,18 @@ export const workExperiences: WorkExperience[] = [
     ],
     cvDescription:
       "Bertanggung jawab mengelola akun media sosial, membuat dan mempublikasikan konten promosi, berinteraksi dengan pelanggan, serta memantau perkembangan dan engagement media sosial untuk meningkatkan brand awareness dan menarik calon pelanggan.",
-    skills: ["Social Media Management", "Content Creation", "Copywriting", "Customer Service", "Engagement Analytics", "Brand Awareness"]
+    skills: [
+      "Social Media Management",
+      "Content Creation",
+      "Copywriting",
+      "Customer Service"
+    ]
   },
   {
     role: "Runner",
     company: "Chong Qing Hot Pot",
     period: "2024",
+    type: "Supporting Experience",
     description: [
       "Membantu kelancaran operasional restoran dalam mendukung kebutuhan pelayanan pelanggan.",
       "Mengantarkan makanan dan minuman dari area dapur ke meja pelanggan secara cepat dan tepat.",
@@ -308,7 +429,7 @@ export const workExperiences: WorkExperience[] = [
       "Mengikuti SOP perusahaan dalam menjalankan tugas dan menjaga kualitas pelayanan.",
       "Bekerja sama dengan anggota tim untuk mendukung kelancaran operasional restoran dan memberikan pelayanan yang baik kepada pelanggan."
     ],
-    skills: ["Customer Service", "Teamwork", "Communication", "SOP", "Restaurant Operations"]
+    skills: ["Customer Service", "Teamwork", "Communication", "SOP"]
   }
 ];
 
@@ -331,9 +452,10 @@ export const educationList: Education[] = [
   {
     school: "Universitas Indraprasta PGRI (UNINDRA)",
     degree: "Program Studi Sistem Informasi — S1",
-    period: "Semester 7 · Sedang Menempuh Pendidikan",
-    statusBadge: "S1 Sistem Informasi · Semester 7 · Active Student",
-    details: "Berfokus pada analisis, perancangan, pengembangan, dan penerapan sistem informasi untuk mendukung kebutuhan bisnis dan organisasi. Mempelajari rekayasa perangkat lunak, pengembangan aplikasi berbasis web, pemrograman, manajemen database, analisis proses bisnis, administrasi jaringan, serta sistem informasi manajemen.",
+    period: "Semester 7 · Active Student",
+    statusBadge: "S1 Sistem Informasi · Semester 7",
+    details:
+      "Berfokus pada analisis, perancangan, pengembangan, dan penerapan sistem informasi untuk mendukung kebutuhan bisnis dan organisasi. Mempelajari rekayasa perangkat lunak, pengembangan aplikasi berbasis web, pemrograman, manajemen database, analisis proses bisnis, serta sistem informasi manajemen.",
     coursework: [
       "System Analysis & Design",
       "Software Engineering",
@@ -361,34 +483,28 @@ export const educationList: Education[] = [
     degree: "Jurusan IPA",
     period: "2020 – 2023",
     statusBadge: "Lulusan IPA",
-    details: "Fokus pada ilmu pengetahuan alam, matematika, dan dasar teknologi informasi."
+    details:
+      "Fokus pada ilmu pengetahuan alam, matematika, dan dasar teknologi informasi."
   }
 ];
 
 export const skillsData = {
   technical: [
-    "JavaScript",
-    "React.js",
-    "Tailwind CSS",
-    "HTML5 & CSS3",
-    "Figma & UI Design",
     "Microsoft Office",
     "Digital Administration",
-    "Database Management",
-    "Internet & Email",
     "Data Entry",
     "Stock Management",
-    "Stock Opname",
-    "Daily Stock Opname (Daily SO)",
-    "General Stock Opname (General SO)"
+    "Stock Opname (Daily & General SO)",
+    "Internet & Email"
   ],
   soft: [
     "Communication",
-    "Customer Service",
+    "Problem Solving",
+    "Client Communication",
+    "Project Management",
     "Teamwork",
     "Discipline",
     "Time Management",
-    "Responsibility",
     "Attention to Detail",
     "SOP Compliance",
     "Fast Learning",
@@ -396,43 +512,50 @@ export const skillsData = {
   ]
 };
 
+// Ordered with technology-related certifications first
 export const certifications: Certification[] = [
-  {
-    title: "Participant",
-    issuer: "Penerbit Erlangga bekerja sama dengan Program Studi Teknik Informatika dan Program Studi Sistem Informasi Universitas Indraprasta PGRI",
-    date: "30 Juni 2026",
-    location: "Balai Komando Cijantung",
-    description: "Berpartisipasi dalam Edutainment Seminar yang membahas peluang karir dan bisnis di era Artificial Intelligence (AI), sebagai bagian dari kegiatan pengembangan wawasan dan pemahaman mengenai perkembangan teknologi serta peluang profesional di era digital.",
-    link: "https://drive.google.com/file/d/1Dfv0w2UP4I8bB7i6rzlum7kgjLAQ06BS/view?usp=drivesdk"
-  },
-  {
-    title: "Participant",
-    issuer: "9th IndonesiaNEXT Summit (Telkomsel)",
-    date: "18 September 2025",
-    location: "Jakarta",
-    description: "Program pengembangan talenta digital dengan tema: AI Sharpening Youths.",
-    link: "https://drive.google.com/file/d/1LpNbm89HZOijofQju29OjvEAcjwwFiFA/view?usp=drivesdk"
-  },
-  {
-    title: "Short Class — HR Talent Management",
-    issuer: "MySkill",
-    date: "3 Agustus 2026",
-    description: "Mengikuti short class HR Talent Management pada bidang Human Resource yang membahas dasar pengelolaan dan pengembangan talenta dalam organisasi sebagai bagian dari manajemen sumber daya manusia.",
-    link: "https://drive.google.com/file/d/1xve8-N_5oHYiBRw3Ig3fq3f1AWGMQisg/view?usp=drivesdk"
-  },
   {
     title: "Short Class — Introduction to Frontend",
     issuer: "MySkill",
     date: "18 Maret 2023",
-    description: "Mengikuti short class Introduction to Frontend dalam bidang Software Engineering yang memberikan pemahaman dasar mengenai pengembangan antarmuka website (frontend), struktur halaman, serta konsep dasar yang digunakan dalam membangun tampilan aplikasi web.",
+    description:
+      "Mengikuti short class Introduction to Frontend dalam bidang Software Engineering yang memberikan pemahaman dasar mengenai pengembangan antarmuka website (frontend), struktur halaman, serta konsep dasar yang digunakan dalam membangun tampilan aplikasi web.",
     link: "https://drive.google.com/file/d/1spm_ZPdq0cBq94cXP_wfC1zJjonKZmUq/view?usp=drivesdk"
   },
   {
     title: "Short Class — Intro to HTML",
     issuer: "MySkill",
     date: "11 Februari 2023",
-    description: "Mengikuti short class Intro to HTML yang membahas dasar-dasar HTML sebagai fondasi dalam pengembangan website, termasuk pemahaman struktur dokumen HTML dan penggunaan elemen HTML untuk membangun halaman web.",
+    description:
+      "Mengikuti short class Intro to HTML yang membahas dasar-dasar HTML sebagai fondasi dalam pengembangan website, termasuk pemahaman struktur dokumen HTML dan penggunaan elemen HTML untuk membangun halaman web.",
     link: "https://drive.google.com/file/d/1aYMfEOQsw9s_QBjqWt3T8Okkygm8_-b-/view?usp=drivesdk"
+  },
+  {
+    title: "Participant",
+    issuer: "9th IndonesiaNEXT Summit (Telkomsel)",
+    date: "18 September 2025",
+    location: "Jakarta",
+    description:
+      "Program pengembangan talenta digital dengan tema: AI Sharpening Youths.",
+    link: "https://drive.google.com/file/d/1LpNbm89HZOijofQju29OjvEAcjwwFiFA/view?usp=drivesdk"
+  },
+  {
+    title: "Participant",
+    issuer:
+      "Penerbit Erlangga bekerja sama dengan Program Studi Teknik Informatika dan Program Studi Sistem Informasi Universitas Indraprasta PGRI",
+    date: "30 Juni 2026",
+    location: "Balai Komando Cijantung",
+    description:
+      "Berpartisipasi dalam Edutainment Seminar yang membahas peluang karir dan bisnis di era Artificial Intelligence (AI), sebagai bagian dari kegiatan pengembangan wawasan dan pemahaman mengenai perkembangan teknologi serta peluang profesional di era digital.",
+    link: "https://drive.google.com/file/d/1Dfv0w2UP4I8bB7i6rzlum7kgjLAQ06BS/view?usp=drivesdk"
+  },
+  {
+    title: "Short Class — HR Talent Management",
+    issuer: "MySkill",
+    date: "3 Agustus 2026",
+    description:
+      "Mengikuti short class HR Talent Management pada bidang Human Resource yang membahas dasar pengelolaan dan pengembangan talenta dalam organisasi sebagai bagian dari manajemen sumber daya manusia.",
+    link: "https://drive.google.com/file/d/1xve8-N_5oHYiBRw3Ig3fq3f1AWGMQisg/view?usp=drivesdk"
   }
 ];
 
@@ -442,9 +565,9 @@ export const languages: Language[] = [
 ];
 
 export const additionalInfo: string[] = [
-  "Bersedia bekerja shift",
+  "Terbuka untuk posisi Web Developer, Frontend Developer, atau magang IT",
   "Siap bekerja secara individu maupun dalam tim",
-  "Memiliki minat berkembang di bidang IT Support dan Teknologi Informasi",
+  "Memiliki minat berkembang di bidang pengembangan web & sistem informasi",
   "Mampu beradaptasi dengan lingkungan kerja baru",
   "Memiliki semangat belajar yang tinggi"
 ];

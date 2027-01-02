@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { Mail, MapPin, Instagram, Copy, Check, ArrowUpRight, Send, MessageCircle, Sparkles } from "lucide-react";
+import { Mail, Instagram, Copy, Check, ArrowUpRight, Linkedin, Github } from "lucide-react";
 import { profileData } from "../data";
-import { motion, AnimatePresence } from "motion/react";
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -17,65 +16,46 @@ export default function Contact() {
     e.stopPropagation();
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
-    setTimeout(() => {
-      setCopiedKey(null);
-    }, 2500);
+    setTimeout(() => setCopiedKey(null), 2200);
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-white dark:bg-black transition-colors border-b-[3px] border-black dark:border-white relative overflow-hidden">
+    <section
+      id="contact"
+      className="py-16 sm:py-24 bg-white dark:bg-black transition-colors border-b-2 border-black dark:border-white"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
-        <div className="mb-12 sm:mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: -8 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
-            viewport={{ once: true }}
-            className="inline-block mb-3"
-          >
-            <span className="inline-block bg-white dark:bg-zinc-900 text-black dark:text-white font-['Archivo_Black',sans-serif] font-black text-xs uppercase tracking-widest px-3.5 py-1 border-[2.5px] border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]">
-              GET IN TOUCH
-            </span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="font-['Archivo_Black',sans-serif] font-black text-4xl sm:text-5xl md:text-6xl text-black dark:text-white uppercase tracking-tight"
-          >
-            LET'S CONNECT
-          </motion.h2>
+        <div className="mb-10 sm:mb-12">
+          <span className="inline-block bg-white dark:bg-zinc-900 text-black dark:text-white font-mono text-[11px] font-black uppercase tracking-widest px-3 py-1 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] mb-3">
+            09 • CONTACT
+          </span>
+          <h2 className="font-['Archivo_Black',sans-serif] font-black text-3xl sm:text-4xl md:text-5xl text-black dark:text-white uppercase tracking-tight">
+            LET&apos;S BUILD SOMETHING TOGETHER
+          </h2>
+          <p className="font-mono text-xs sm:text-sm font-bold text-zinc-600 dark:text-zinc-400 mt-2 max-w-2xl">
+            Terbuka untuk peluang kerja, magang Web Developer, maupun kolaborasi pembuatan website.
+          </p>
         </div>
 
-        {/* Bento Contact Grid with Motion */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          
-          {/* Email Box */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            whileHover={{ y: -5, boxShadow: "9px 9px 0px #0047ff" }}
-            className="bg-white dark:bg-zinc-900 border-[3px] border-black dark:border-white p-6 sm:p-7 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] flex flex-col justify-between transition-all"
-          >
+        {/* Contact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Email Me */}
+          <div className="bg-white dark:bg-zinc-900 border-2 border-black dark:border-white p-6 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0047ff] flex flex-col justify-between transition-[transform,box-shadow] duration-150">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 bg-[#0047ff] text-white border-2 border-black flex items-center justify-center">
                   <Mail className="w-5 h-5" />
                 </div>
-                <motion.button
-                  whileTap={{ scale: 0.9 }}
+                <button
+                  type="button"
                   onClick={(e) => handleCopy(e, profileData.email, "email")}
-                  className="font-mono text-[10px] font-black uppercase px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1 shadow-[2px_2px_0px_#000]"
+                  className="font-mono text-[10px] font-black uppercase px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1"
                 >
                   {copiedKey === "email" ? (
                     <>
                       <Check className="w-3 h-3 text-emerald-500" />
-                      <span>TERSALIN!</span>
+                      <span>TERSALIN</span>
                     </>
                   ) : (
                     <>
@@ -83,52 +63,43 @@ export default function Contact() {
                       <span>SALIN</span>
                     </>
                   )}
-                </motion.button>
+                </button>
               </div>
-
-              <h3 className="font-['Archivo_Black',sans-serif] font-black text-xl text-black dark:text-white uppercase mb-1">
-                EMAIL DIRECT
+              <h3 className="font-['Archivo_Black',sans-serif] font-black text-lg text-black dark:text-white uppercase mb-1">
+                Email Me
               </h3>
-              <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 font-bold truncate mb-6">
+              <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 font-bold break-all mb-6">
                 {profileData.email}
               </p>
             </div>
 
-            <motion.a
-              whileTap={{ scale: 0.97 }}
+            <a
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profileData.email}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-black text-white dark:bg-white dark:text-black py-3 border-2 border-black font-['Archivo_Black',sans-serif] font-black text-xs uppercase tracking-wider hover:bg-[#0047ff] hover:text-white dark:hover:bg-[#0047ff] dark:hover:text-white transition-all shadow-[2px_2px_0px_#0047ff]"
+              className="w-full inline-flex items-center justify-center gap-2 bg-black text-white dark:bg-white dark:text-black py-2.5 border-2 border-black font-['Archivo_Black',sans-serif] font-black text-xs uppercase tracking-wider hover:bg-[#0047ff] hover:text-white dark:hover:bg-[#0047ff] dark:hover:text-white transition-colors"
             >
-              <span>KIRIM EMAIL (GMAIL)</span>
+              <span>EMAIL ME</span>
               <ArrowUpRight className="w-4 h-4 stroke-[3]" />
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
 
-          {/* WhatsApp Box */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            whileHover={{ y: -5, boxShadow: "9px 9px 0px #0047ff" }}
-            className="bg-white dark:bg-zinc-900 border-[3px] border-black dark:border-white p-6 sm:p-7 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] flex flex-col justify-between transition-all"
-          >
+          {/* WhatsApp */}
+          <div className="bg-white dark:bg-zinc-900 border-2 border-black dark:border-white p-6 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0047ff] flex flex-col justify-between transition-[transform,box-shadow] duration-150">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 bg-emerald-500 text-black border-2 border-black flex items-center justify-center">
                   <WhatsAppIcon className="w-5 h-5 fill-black" />
                 </div>
-                <motion.button
-                  whileTap={{ scale: 0.9 }}
-                  onClick={(e) => handleCopy(e, "085285538963", "phone")}
-                  className="font-mono text-[10px] font-black uppercase px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1 shadow-[2px_2px_0px_#000]"
+                <button
+                  type="button"
+                  onClick={(e) => handleCopy(e, profileData.phone, "phone")}
+                  className="font-mono text-[10px] font-black uppercase px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center gap-1"
                 >
                   {copiedKey === "phone" ? (
                     <>
                       <Check className="w-3 h-3 text-emerald-500" />
-                      <span>TERSALIN!</span>
+                      <span>TERSALIN</span>
                     </>
                   ) : (
                     <>
@@ -136,82 +107,85 @@ export default function Contact() {
                       <span>SALIN</span>
                     </>
                   )}
-                </motion.button>
+                </button>
               </div>
-
-              <h3 className="font-['Archivo_Black',sans-serif] font-black text-xl text-black dark:text-white uppercase mb-1">
-                WHATSAPP CHAT
+              <h3 className="font-['Archivo_Black',sans-serif] font-black text-lg text-black dark:text-white uppercase mb-1">
+                WhatsApp
               </h3>
               <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 font-bold mb-6">
                 0852-8553-8963
               </p>
             </div>
 
-            <motion.a
-              whileTap={{ scale: 0.97 }}
-              href="https://wa.me/6285285538963"
+            <a
+              href={profileData.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#0047ff] text-white py-3 border-2 border-black font-['Archivo_Black',sans-serif] font-black text-xs uppercase tracking-wider hover:bg-black transition-all shadow-[2px_2px_0px_#000]"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#0047ff] text-white py-2.5 border-2 border-black font-['Archivo_Black',sans-serif] font-black text-xs uppercase tracking-wider hover:bg-black transition-colors"
             >
-              <span>CHAT LANGSUNG DI WA</span>
+              <span>WHATSAPP</span>
               <ArrowUpRight className="w-4 h-4 stroke-[3]" />
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
 
-          {/* Social Channels */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            whileHover={{ y: -5, boxShadow: "9px 9px 0px #0047ff" }}
-            className="bg-white dark:bg-zinc-900 border-[3px] border-black dark:border-white p-6 sm:p-7 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] flex flex-col justify-between transition-all"
-          >
+          {/* Active Profiles & Socials */}
+          <div className="bg-white dark:bg-zinc-900 border-2 border-black dark:border-white p-6 shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#0047ff] flex flex-col justify-between transition-[transform,box-shadow] duration-150">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 bg-black text-white dark:bg-white dark:text-black border-2 border-black flex items-center justify-center">
-                  <Instagram className="w-5 h-5" />
-                </div>
+              <div className="w-10 h-10 bg-black text-white dark:bg-white dark:text-black border-2 border-black flex items-center justify-center mb-4">
+                <Instagram className="w-5 h-5" />
               </div>
-
-              <h3 className="font-['Archivo_Black',sans-serif] font-black text-xl text-black dark:text-white uppercase mb-1">
-                SOCIAL SIGNALS
+              <h3 className="font-['Archivo_Black',sans-serif] font-black text-lg text-black dark:text-white uppercase mb-1">
+                Social &amp; Profiles
               </h3>
               <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 font-bold mb-6">
-                Follow updates, works & reels
+                Terhubung melalui akun aktif
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+              {profileData.linkedin && (
+                <a
+                  href={profileData.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white py-2.5 border-2 border-black dark:border-white font-mono text-[11px] font-black uppercase hover:bg-[#0047ff] hover:text-white transition-colors"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                  <span>LINKEDIN</span>
+                </a>
+              )}
+              {profileData.github && (
+                <a
+                  href={profileData.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white py-2.5 border-2 border-black dark:border-white font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>GITHUB</span>
+                </a>
+              )}
+              <a
                 href={profileData.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white py-2.5 border-2 border-black dark:border-white font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shadow-[2px_2px_0px_#000]"
+                className="inline-flex items-center justify-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white py-2.5 border-2 border-black dark:border-white font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 <span>INSTAGRAM</span>
                 <ArrowUpRight className="w-3 h-3 stroke-[3]" />
-              </motion.a>
-
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+              </a>
+              <a
                 href={profileData.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white py-2.5 border-2 border-black dark:border-white font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all shadow-[2px_2px_0px_#000]"
+                className="inline-flex items-center justify-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white py-2.5 border-2 border-black dark:border-white font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 <span>TIKTOK</span>
                 <ArrowUpRight className="w-3 h-3 stroke-[3]" />
-              </motion.a>
+              </a>
             </div>
-          </motion.div>
-
+          </div>
         </div>
-
       </div>
     </section>
   );

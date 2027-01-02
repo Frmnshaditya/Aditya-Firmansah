@@ -196,6 +196,37 @@ export const projects: Project[] = [
     link: "https://untitled-855486850037.asia-southeast1.run.app/",
     image: stokuImg,
     featured: true
+  },
+  {
+    title: "Vowsss Digital Invitation",
+    role: "Freelance Web Developer",
+    tagline: "Layanan pembuatan website undangan digital modern, elegan, personal, dan responsif untuk berbagai momen istimewa.",
+    description: "Mengembangkan dan mengelola platform jasa undangan digital Vowsss Digital Invitation mulai dari perancangan UI/UX, pengembangan website responsif, komunikasi klien, manajemen proyek, hingga pengelolaan bisnis digital.",
+    badge: "FREELANCE WEB DEV",
+    category: "Freelance Web",
+    tags: [
+      "Website Development",
+      "UI/UX Design",
+      "Responsive Web Design",
+      "Client Communication",
+      "Project Management",
+      "Digital Business Management"
+    ],
+    link: "https://vowsssdigital.vowsss.com",
+    image: "/assets/aistudio/image_7eba9ae9.png",
+    featured: true,
+    gallery: [
+      {
+        src: "/assets/aistudio/image_7eba9ae9.png",
+        label: "Tampilan Web",
+        caption: "Halaman utama website Vowsss Digital Invitation (vowsssdigital.vowsss.com)."
+      },
+      {
+        src: "/assets/aistudio/vowsss_dev_blurred.png",
+        label: "Development",
+        caption: "Proses pengembangan tampilan dan pratinjau responsif mobile Vowsss Digital Invitation."
+      }
+    ]
   }
 ];
 

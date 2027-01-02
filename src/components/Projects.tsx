@@ -4,7 +4,7 @@ import { projects, type Project } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState<"ALL" | "WEB" | "DASHBOARD">("ALL");
+  const [activeFilter, setActiveFilter] = useState<"ALL" | "WEB" | "DASHBOARD" | "FREELANCE">("ALL");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -50,6 +50,9 @@ export default function Projects() {
     if (activeFilter === "DASHBOARD") {
       return project.category.toLowerCase().includes("dashboard") || project.badge.includes("SYSTEM");
     }
+    if (activeFilter === "FREELANCE") {
+      return project.category.toLowerCase().includes("freelance") || project.badge.includes("FREELANCE");
+    }
     return true;
   });
 
@@ -82,8 +85,8 @@ export default function Projects() {
             </motion.h2>
 
             {/* Filter Toggle Pills */}
-            <div className="flex items-center gap-2">
-              {(["ALL", "WEB", "DASHBOARD"] as const).map((filter) => (
+            <div className="flex flex-wrap items-center gap-2">
+              {(["ALL", "WEB", "DASHBOARD", "FREELANCE"] as const).map((filter) => (
                 <motion.button
                   key={filter}
                   whileTap={{ scale: 0.95 }}
@@ -102,7 +105,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid with Stagger & Rich Hover */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
           <AnimatePresence>
             {filteredProjects.map((project, idx) => (
               <motion.div
@@ -115,11 +118,7 @@ export default function Projects() {
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 onClick={project.gallery?.length ? () => openGallery(project) : undefined}
-                whileHover={{
-                  y: -6,
-                  boxShadow: "10px 10px 0px #0047ff"
-                }}
-                className={`bg-white dark:bg-zinc-900 border-[3px] border-black dark:border-white p-5 sm:p-7 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] flex flex-col justify-between group transition-all duration-300 relative ${
+                className={`bg-white dark:bg-zinc-900 border-[3px] border-black dark:border-white p-5 sm:p-7 shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] hover:-translate-y-1 hover:shadow-[9px_9px_0px_#0047ff] flex flex-col justify-between group transition-[transform,box-shadow] duration-150 relative ${
                   project.fullWidth ? "md:col-span-2" : ""
                 } ${project.gallery?.length ? "cursor-pointer" : ""}`}
               >
@@ -130,16 +129,18 @@ export default function Projects() {
                       project.fullWidth ? "aspect-[16/8.2] sm:aspect-[2/1]" : "aspect-[16/10]"
                     }`}
                   >
-                    <motion.img
+                    <img
                       src={project.image}
                       alt={project.title}
                       referrerPolicy="no-referrer"
-                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03] ${
                         project.fullWidth ? "object-top" : "object-center"
                       }`}
                     />
                     
-                    {/* Badge sticker with spring */}
+                    {/* Badge sticker */}
                     <div className="absolute top-3 left-3 z-10">
                       <span className="inline-block bg-white text-black font-['Archivo_Black',sans-serif] font-black text-[10px] sm:text-xs uppercase px-2.5 py-1 border-2 border-black shadow-[2px_2px_0px_#000]">
                         {project.badge}
@@ -147,7 +148,7 @@ export default function Projects() {
                     </div>
 
                     {/* Live indicator dot / Gallery photo count */}
-                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+                    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5">
                       {project.gallery && project.gallery.length > 0 && (
                         <span className="inline-flex items-center gap-1 bg-[#0047ff] text-white font-mono text-[9px] font-bold px-2 py-0.5 border border-white/60">
                           <Images className="w-3 h-3" />
@@ -295,7 +296,7 @@ export default function Projects() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeGallery}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85"
             >
               <motion.div
                 initial={{ scale: 0.92, y: 20, opacity: 0 }}

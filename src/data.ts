@@ -18,6 +18,7 @@ export interface Profile {
   email: string;
   phone: string;
   location: string;
+  cvLocation?: string;
   education: string;
   tiktok: string;
   instagram: string;
@@ -146,6 +147,7 @@ export const profileData: Profile = {
   email: "firmansyahaditya384@gmail.com",
   phone: "085285538963",
   location: "Tangerang Selatan & Jakarta, Indonesia",
+  cvLocation: "Pondok Aren, Tangerang Selatan, Banten",
   education:
     "Mahasiswa Aktif Semester 7, Program Studi Sistem Informasi, Universitas Indraprasta PGRI (UNINDRA)",
   tiktok: "https://www.tiktok.com/@firmansh0_?_r=1&_t=ZS-98DIvFY2crs",

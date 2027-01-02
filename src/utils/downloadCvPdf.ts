@@ -1,74 +1,42 @@
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
-
 export interface DownloadCvOptions {
   fileName?: string;
   onProgress?: (status: "idle" | "generating" | "success" | "error", message?: string) => void;
 }
 
+const ATTACHED_CV_URL = "/assets/aistudio/cvoff.pdf__1__8faa7719.pdf";
+
 /**
- * Downloads the portfolio owner's ATS-formatted CV as a professional multi-page A4 PDF file.
- * Completely client-side, high-resolution (2x retina scale), with zero browser print dialogs.
+ * Downloads the exact attached CV PDF file (cvoff.pdf) without altering or omitting any content.
  */
 export async function downloadCvPdf(options?: DownloadCvOptions): Promise<boolean> {
   const fileName = options?.fileName || "Aditya_Firmansah_CV.pdf";
   const onProgress = options?.onProgress;
 
   try {
-    onProgress?.("generating", "Menyiapkan dokumen CV...");
+    onProgress?.("generating", "Menyiapkan file CV...");
 
-    const exportContainer = document.getElementById("hidden-cv-export-container");
-    if (!exportContainer) {
-      throw new Error("Elemen CV export tidak ditemukan.");
+    const response = await fetch(ATTACHED_CV_URL);
+    if (!response.ok) {
+      throw new Error(`Gagal memuat file CV (${response.status})`);
     }
 
-    // Find all page elements inside the export container
-    const pageElements = exportContainer.querySelectorAll<HTMLElement>(".cv-pdf-page");
-    if (pageElements.length === 0) {
-      throw new Error("Halaman CV tidak ditemukan.");
-    }
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
 
-    // Create jsPDF instance in A4 format (210mm x 297mm)
-    const pdf = new jsPDF({
-      orientation: "portrait",
-      unit: "mm",
-      format: "a4",
-      compress: true,
-    });
+    const anchor = document.createElement("a");
+    anchor.href = blobUrl;
+    anchor.download = fileName;
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
 
-    for (let i = 0; i < pageElements.length; i++) {
-      const pageEl = pageElements[i];
-
-      onProgress?.("generating", `Memproses halaman ${i + 1} dari ${pageElements.length}...`);
-
-      // Render the page using html2canvas with 2x scale for crisp text rendering
-      const canvas = await html2canvas(pageEl, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: "#ffffff",
-        logging: false,
-        imageTimeout: 15000,
-        windowWidth: 794,
-      });
-
-      const imgData = canvas.toDataURL("image/jpeg", 0.98);
-
-      if (i > 0) {
-        pdf.addPage("a4", "portrait");
-      }
-
-      // Add image filling standard A4 dimensions (210mm x 297mm)
-      pdf.addImage(imgData, "JPEG", 0, 0, 210, 297, undefined, "FAST");
-    }
-
-    // Save and trigger direct file download
-    pdf.save(fileName);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 
     onProgress?.("success", "CV berhasil diunduh");
     return true;
   } catch (error) {
-    console.error("Error generating CV PDF:", error);
+    console.error("Error downloading CV PDF:", error);
     onProgress?.("error", "CV gagal diunduh. Silakan coba lagi.");
     return false;
   }

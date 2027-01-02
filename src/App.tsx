@@ -13,7 +13,6 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PrintableResume from "./components/PrintableResume";
 import { CvDownloadProvider } from "./context/CvDownloadContext";
-import CvExportTemplate from "./components/CvExportTemplate";
 import CvToast from "./components/CvToast";
 
 export default function App() {
@@ -122,9 +121,6 @@ export default function App() {
           isOpen={isResumeOpen}
           onClose={() => setIsResumeOpen(false)}
         />
-
-        {/* Dedicated Hidden A4 Vector/Pixel-Perfect CV Export Container */}
-        <CvExportTemplate />
 
         {/* Interactive Toast Notifications */}
         <CvToast />
